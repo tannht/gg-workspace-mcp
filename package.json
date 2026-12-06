@@ -1,7 +1,7 @@
 {
   "name": "gg-workspace-mcp",
-  "version": "1.0.5",
-  "description": "The fastest, most lightweight Google Workspace MCP Server powered by Bun",
+  "version": "1.1.0",
+  "description": "The fastest, most lightweight Google Workspace & YouTube MCP Server powered by Bun",
   "keywords": [
     "mcp",
     "google-workspace",
@@ -11,8 +11,14 @@
     "docs",
     "sheets",
     "slides",
+    "youtube",
     "bun"
   ],
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit"
+  },
   "author": "Hoang Tan <tannht@gmail.com>",
   "license": "MIT",
   "repository": {

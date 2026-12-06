@@ -27,6 +27,8 @@
      https://www.googleapis.com/auth/documents
      https://www.googleapis.com/auth/spreadsheets
      https://www.googleapis.com/auth/presentations
+     https://www.googleapis.com/auth/youtube
+     https://www.googleapis.com/auth/youtube.force-ssl
      ```
    - Add your email to **Test users** (required while in Development)
 4. Enable these APIs in **APIs & Services > Library**:
@@ -36,6 +38,7 @@
    - Google Docs API
    - Google Sheets API
    - Google Slides API
+   - YouTube Data API v3
 
 5. Go to **APIs & Services > Credentials**
    - Click **Create Credentials > OAuth client ID**
@@ -200,10 +203,14 @@ node dist/index.js
 ```
 gg-workspace-mcp/
 ├── src/
-│   ├── index.ts             # MCP server entry point + all tools
-│   └── auth.ts              # OAuth portal & credential handling
+│   ├── index.ts             # MCP server entry point
+│   ├── server.ts            # MCP Server factory & request handlers
+│   ├── auth.ts              # OAuth portal & credential handling
+│   └── tools/               # Modular tools (gmail, calendar, drive, docs, sheets, slides, youtube)
 ├── bin/
 │   └── cli.js               # CLI executable wrapper
+├── tests/
+│   └── index.test.ts        # Unit & mocked MCP integration tests
 ├── package.json             # Project dependencies
 ├── tsconfig.json            # TypeScript configuration
 ├── MCP_CLIENTS.md           # Client configuration (25+ clients)
@@ -239,3 +246,7 @@ When you authorize, the server requests the following permissions:
 | `documents` | Google Docs access |
 | `spreadsheets` | Google Sheets access |
 | `presentations` | Google Slides access |
+| `youtube` | Manage YouTube account, videos, and playlists |
+| `youtube.force-ssl` | Read and post YouTube comments and video data |
+
+> **Upgrading from an older version?** Delete `.token.json` and re-authenticate via `http://localhost:3838` to grant the new YouTube permissions.
